@@ -13,7 +13,7 @@
       this.sequence = 0;
       this.timer = null;
     }
-    path(text) { return 'audio/' + encodeURIComponent(text.replace(/ /g, '-')) + '.wav'; }
+    path(text) { return 'audio-natural/' + encodeURIComponent(text.replace(/ /g, '-')) + '.mp3'; }
     stop() {
       this.sequence++;
       clearTimeout(this.timer);
