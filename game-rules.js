@@ -5,7 +5,7 @@
     { name: '小精灵', icon: '🧚‍♀️' },
     { name: '蝴蝶', icon: '🦋' },
     { name: '小裙子', icon: '👗' },
-    { name: '正正萌可', icon: '💖' },
+    { name: '正正萌可', image: 'assets/rewards/zhengzheng.png' },
     { name: '礼花棒', icon: '🎉' },
     { name: '小花', icon: '🌸' },
     { name: '甜甜圈', icon: '🍩' },

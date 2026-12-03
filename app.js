@@ -40,20 +40,25 @@ function finish(){
   saved.stickers.push(reward);
   persist();
   app.innerHTML=`<main class="shell">${top()}<section class="play">
-    <div class="reward-icon bounce" aria-hidden="true">${reward.icon}</div>
+    <div class="reward-icon bounce" aria-hidden="true">${rewardArt(reward)}</div>
     <h1>获得奖励：${esc(reward.name)}！</h1>
     <p class="sub">${mode==='ride'?'本站挑战完成啦！下一组从认识乘客开始。':`你和 ${round.length} 位单词朋友一起完成了这一关。`}<br>奖励已经放进收藏，下关奖励：${esc(upcoming.name)}。</p>
     <div class="collection">${round.map(w=>`<div class="prompt-card" style="margin:4px;padding:12px;width:120px"><img src="${w.image}" style="width:90px;height:75px;object-fit:contain" alt="${esc(w.zh)}"><div style="font-family:Arial;overflow-wrap:anywhere">${esc(w.en)}</div></div>`).join('')}</div>
     <button class="primary" id="again">${nextStage.label}</button><br>
     <button class="secondary" id="rest">收好奖励，休息一下</button>
   </section></main>`;
+  window.scrollTo(0,0);
   bindHome();
   document.querySelector('#rest').onclick=home;
   document.querySelector('#again').onclick=()=>start(nextStage.mode,nextStage.reuse);
 }
+function rewardArt(sticker){
+  const current=rules.rewards.find(r=>r.name===sticker.name)||sticker;
+  return current.image?`<img class="reward-picture" src="${esc(current.image)}" alt="${esc(current.name)}">`:esc(current.icon||'⭐');
+}
 function rewardStamp(sticker){
   if(typeof sticker==='string')return `<span class="stamp" aria-label="以前收集的贴纸">${esc(sticker)}</span>`;
-  return `<span class="reward-stamp"><span aria-hidden="true">${esc(sticker.icon)}</span><small>${esc(sticker.name)}</small></span>`;
+  return `<span class="reward-stamp"><span aria-hidden="true">${rewardArt(sticker)}</span><small>${esc(sticker.name)}</small></span>`;
 }
 function parent(){stop();screen='parent';const practiced=Object.keys(saved.words).length,independent=Object.values(saved.words).filter(r=>r.solo>0).length;app.innerHTML=`<main class="shell">${top('<button class="quiet" id="back">回到乐园</button>')}<section class="parent"><h1>每一步，都算数</h1><p class="sub">记录保存在当前设备、当前浏览器中，不上传孩子的信息。</p><div class="stats"><div class="stat"><strong>${W.length}</strong>课本词条</div><div class="stat"><strong>${practiced}</strong>已经接触</div><div class="stat"><strong>${independent}</strong>独立选图成功过</div></div><div class="note">建议先玩起步词库，再逐渐选择其他主题。每轮 4–6 个词，感到疲倦就休息。<br>“独立”表示看文字、未听提示且首次选对图片，不代表已经完全掌握。长词可以先听说，不急着拼写。<br>发音使用柔和美式女声，语速稍慢。音频随游戏提供，无需安装语音包；首次播放需要网络。</div><h2>我的闯关奖励</h2><div class="collection">${saved.stickers.length?saved.stickers.slice(-30).map(rewardStamp).join(''):'完成第一关，就会收到礼物盒。'}</div><p class="footer">奖励依次循环：${rules.rewards.map(r=>esc(r.name)).join('、')}。</p><h2>课本词库</h2><div class="controls"><select id="filter" aria-label="筛选词库"><option value="all">全部主题</option>${themes.map(t=>`<option>${t}</option>`).join('')}</select><button id="export" class="quiet">导出学习记录</button></div><div class="list" id="wordlist"></div><p class="footer">课本图片仅用于你的家庭学习。对外公开仓库前，请确认图片的使用权限。</p></section></main>`;bindHome();document.querySelector('#back').onclick=home;const show=filter=>{document.querySelector('#wordlist').innerHTML=W.filter(w=>filter==='all'||w.theme===filter).map(w=>{const r=saved.words[w.id]||{};return `<div class="word-row"><img src="${w.image}" alt=""><div><b>${esc(w.en)}</b> · ${esc(w.zh)}<small>认识 ${r.seen||0} · 配对 ${r.match||0} · 提示 ${r.help||0} · 独立选图 ${r.solo||0}</small></div></div>`}).join('')};show('all');document.querySelector('#filter').onchange=e=>show(e.target.value);document.querySelector('#export').onclick=()=>{const blob=new Blob([JSON.stringify(saved,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='单词乐园学习记录.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}}
 home();
