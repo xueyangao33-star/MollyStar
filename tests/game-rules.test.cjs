@@ -21,7 +21,7 @@ test('small themes reuse only the words needed and never duplicate a word',()=>{
  assert.ok(next.some(w=>w.id==='6')&&next.some(w=>w.id==='7'));
 });
 test('all ten requested rewards cycle in order over multiple rounds',()=>{
- const expected=['礼物盒','小精灵','蝴蝶','小裙子','正正萌可','礼花棒','小花','甜甜圈','气球','星星'];
+ const expected=['礼物盒','小精灵','蝴蝶','小裙子','珍珠','礼花棒','小花','甜甜圈','气球','星星'];
  for(let i=0;i<31;i++)assert.equal(rewardAt(i).name,expected[i%10]);
 });
 test('a saved reward cannot change the reward schedule',()=>{

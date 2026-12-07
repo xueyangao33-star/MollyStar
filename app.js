@@ -6,6 +6,7 @@ const KEY='little-word-train-v1';
 const START=['cat','dog','pig','hen','sun','bus','fish','duck','ant','bee','apple','banana','lion','bear','tree','red','blue','shirt','shoes','nose','eyes','happy','rabbit','cow'];
 let saved={words:{},rounds:0,stickers:[],rewardCursor:0};try{const raw=JSON.parse(localStorage.getItem(KEY));if(raw&&typeof raw.words==='object'&&raw.words&&!Array.isArray(raw.words))saved={...saved,...raw};if(!Array.isArray(saved.stickers))saved.stickers=[];}catch{}
 if(!Number.isSafeInteger(saved.rewardCursor)||saved.rewardCursor<0)saved.rewardCursor=0;
+saved.stickers=saved.stickers.map(sticker=>sticker&&typeof sticker==='object'&&sticker.name==='正正萌可'?{...rules.rewards[4]}:sticker);
 let theme='starter',count=4,mode='learn',round=[],index=0,assisted=false,missed=false,locked=false,screen='home',viewToken=0;
 const themes=[...new Set(W.map(w=>w.theme))];
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch{toast('浏览器未能保存进度，本轮仍可继续玩。');}}
